@@ -1,1 +1,511 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เมนูกาแฟ - คาเฟ่โรงบ่ม</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Prompt', sans-serif;
+      background-color: #fffaf4;
+      color: #333;
+    }
 
+    /* Header แบบรวมโลโก้ ตัวหนังสือ และปุ่มเมนู */
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #5a3e2e;
+      color: white;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo img {
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+    }
+
+    .site-title {
+      font-size: 1.8em;
+      margin: 0;
+      color: white;
+    }
+
+    .menu-button {
+      font-size: 28px;
+      cursor: pointer;
+      padding: 5px 10px;
+      background: none;
+      border: none;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 0.5rem;
+      gap: 1rem;
+    }
+
+    nav a {
+      display: block;
+      margin: 40px auto;
+      background-color: #5c3d2e;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2em;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #4a3023;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+
+    .menu {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .item {
+    background-color: #fff;
+    border: 3px solid transparent;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 200px;
+    text-align: center;
+    padding: 20px;
+    transition: border 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+  }
+
+    .item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .item h3 {
+      margin: 0 0 10px;
+    }
+
+    .item p {
+      color: #888;
+    }
+
+    .item.selected {
+      border: 3px solid #4a3023;
+      box-shadow: 0 0 10px #4a3023;
+    }
+
+    .start-order-btn {
+      display: block;
+      margin: 40px auto;
+      background-color: #4a3023;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2em;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .start-order-btn:hover {
+      background-color: #4a3023;
+    }
+
+    .category {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+      margin-bottom: 40px;
+    }
+
+    .category h2 {
+      font-size: 3em;
+      background: rgba(0,0,0,0.4);
+      padding: 20px 40px;
+      border-radius: 10px;
+    }
+
+    .menu-button {
+      font-size: 28px;
+      cursor: pointer;
+      padding: 10px 15px;
+      background: none;
+      border: none;
+      color: #ffffff;
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 1001;
+    }
+
+    /* แถบเมนูด้านขวา */
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      right: 0;
+      background-color: #36261c;
+      overflow-x: hidden;
+      transition: 0.4s;
+      padding-top: 60px;
+      z-index: 1000;
+    }
+
+    .sidebar a {
+      padding: 15px 25px;
+      text-decoration: none;
+      font-size: 18px;
+      color: white;
+      display: block;
+      transition: 0.3s;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #f2eae4;
+      margin-top: 60px;
+      font-size: 0.9em;
+    }
+
+    .quantity-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    gap: 10px;
+  }
+
+  .quantity-control button {
+    background-color: #5a3e2e;
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    font-size: 1.2em;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .quantity-control button:hover {
+    background-color: #3f2b1e;
+  }
+
+  .quantity-control .qty {
+    min-width: 20px;
+    text-align: center;
+    font-size: 1.1em;
+  }
+
+  /* แถวปุ่ม 3 ปุ่ม */
+  .button-row{
+    display:flex;
+    justify-content:space-between; /* ซ้าย-กลาง-ขวา */
+    align-items:center;
+    max-width:1000px;
+    margin:40px auto;
+    padding:0 20px;
+  }
+
+  /* ปุ่มทั่วไป (กลับ / เมนูอื่น) + ปุ่มสั่งซื้อใช้โทนเดียวกัน */
+  .button-row .nav-btn,
+  .button-row .start-order-btn{
+    background:#5a3e2e;
+    color:#fff;
+    border:none;
+    padding:15px 40px;
+    font-size:1.1em;
+    border-radius:30px;
+    text-decoration:none;     /* ให้ <a> ดูเป็นปุ่ม */
+    cursor:pointer;
+    transition:background .3s;
+    text-align:center;
+  }
+
+.button-row .nav-btn:hover,
+.button-row .start-order-btn:hover{
+  background:#3f2b1e;
+}
+
+.modal {
+  display: none; /* ซ่อนไว้ก่อน */
+  position: fixed;
+  z-index: 2000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  background-color: #fffaf4;
+  margin: 10% auto;
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  position: relative;
+  font-family: 'Prompt', sans-serif;
+}
+
+.modal-content textarea {
+  width: 100%;
+  height: 100px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 1em;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.confirm-btn {
+  background-color: #5a3e2e;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1em;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.confirm-btn:hover {
+  background-color: #3f2b1e;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #201f1f;
+}
+
+  </style>
+</head>
+<body>
+
+  <style>
+.modal {
+  display: none; /* ซ่อนไว้ก่อน */
+  position: fixed;
+  z-index: 2000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  background-color: #fffaf4;
+  margin: 10% auto;
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  position: relative;
+  font-family: 'Prompt', sans-serif;
+}
+
+.modal-content textarea {
+  width: 100%;
+  height: 100px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 1em;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.confirm-btn {
+  background-color: #5a3e2e;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1em;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.confirm-btn:hover {
+  background-color: #3f2b1e;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #555;
+}
+</style>
+
+  <script>
+  function changeQty(button, delta) {
+    const qtySpan = button.parentElement.querySelector(".qty");
+    let current = parseInt(qtySpan.textContent);
+    current = isNaN(current) ? 0 : current;
+    current += delta;
+    if (current < 0) current = 0;
+    qtySpan.textContent = current;
+  }
+</script>
+
+  <!-- แถบเมนูด้านขวา -->
+  <div id="sidebar" class="sidebar">
+    <a href="about2.html">เมนูทั้งหมด</a>
+    <a href="about3.html">โปรโมชั่นพิเศษ</a>
+    <a href="login.html">ออกจากระบบ</a>
+    <a href="uml.html">PDF</a>
+    <a href="ilnkRESTAURANT.html">RESTAURANT</a>
+    <a href="linkCOOKING.html">COOKING</a>
+  </div>
+
+  <!-- Header: รวมโลโก้ + ชื่อร้าน + ปุ่มเมนู -->
+  <header class="main-header">
+  <div class="header-left">
+    <a href="index.html" class="logo">
+      <img src="https://img.salehere.co.th/p/1200x0/2023/04/03/efc21b2zviv9.jpg" alt="โลโก้เว็บไซต์">
+    </a>
+    <h1 class="site-title">คาเฟ่โรงบ่ม</h1>
+  </div>
+  <button id="menu-button" class="menu-button" onclick="toggleSidebar()">⋮</button>
+  </header>
+
+  
+  <div class="hero">
+    
+  </div>
+
+  <section class="category">
+    <h2>รวมสูตรเมนูกาแฟ</h2>
+  </section>
+    <div class="menu">
+      <div class="item">
+        <img src="https://s359.kapook.com/pagebuilder/95bcea87-d77c-4236-9cb2-39229c61b15c.jpg" alt="ลาเต้">
+          <h3>ลาเต้เย็น</h3>
+          <p>กาแฟ 2 ช็อต</p>
+          <p>นมสด: 180 ml</p>
+          <p>ฟองนม: เล็กน้อย</p>
+          <h4>ราคา 65 บาท</h4>
+        <div class="quantity-control">
+        </div>
+      </div>
+      <div class="item">
+        <img src="https://s359.kapook.com/pagebuilder/44ccc86b-3d30-48b5-871f-deb97f70e52d.jpg" alt="คาปูชิโน่">
+          <h3>คาปูชิโน่เย็น</h3>
+          <p>กาแฟ 2 ช็อต</p>
+          <p>นมสดร้อน: 120 ml</p>
+          <p>ฟองนม: หนา</p>
+          <h4>ราคา 65 บาท</h4>
+        <div class="quantity-control">
+        </div>
+      </div>
+      <div class="item">
+        <img src="https://img-global.cpcdn.com/recipes/872a3d4cd59f79aa/400x400cq70/photo.jpg" alt="อเมริกาโน่">
+          <h3>อเมริกาโน่เย็น</h3>
+          <p>กาแฟ 2 ช็อต</p>
+          <p>น้ำเปล่า: 120 ml</p>
+          <p>นมสด / ฟองนม: ไม่ใส่</p>
+          <h4>ราคา 60 บาท</h4>
+        <div class="quantity-control">
+        </div>
+      </div>
+      <div class="item">
+        <img src="https://www.falconforprofessional.com/wp-content/uploads/2023/09/82.jpg" alt="มอคค่า">
+          <h3>มอคค่าเย็น</h3>
+          <p>กาแฟ 2 ช็อต</p>
+          <p>ช็อกโกแลต / ผงโกโก้: 20 ml</p>
+          <p>นมสด: 150 ml</p>
+          <h4>ราคา 70 บาท</h4>
+        <div class="quantity-control">
+        </div>
+      </div>
+      <div class="item">
+        <img src="https://img.wongnai.com/p/1920x0/2021/09/23/49bc4c3b4fca45eaae9cfdc53c1c945a.jpg" alt="เอสเปรสโซ่">
+          <h3>เอสเปรสโซ่เย็น</h3>
+          <p>กาแฟ 3 ช็อต</p>
+          <p>ปริมาณรวม: ~30 ml</p>
+          <p>ฟองนม: ไม่ใส่</p>
+          <h4>ราคา 65 บาท</h4>
+        <div class="quantity-control">
+        </div>
+      </div>
+    </div>
+
+  <!-- สคริปต์เมนู -->
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const menuButton = document.getElementById("menu-button");
+
+    function toggleSidebar() {
+      sidebar.style.width = (sidebar.style.width === "250px") ? "0" : "250px";
+    }
+
+  // ปิด sidebar เมื่อคลิกนอก sidebar และปุ่มเมนู
+    document.addEventListener("click", function(event) {
+      const isClickInsideSidebar = sidebar.contains(event.target);
+      const isClickOnButton = menuButton.contains(event.target);
+
+      if (!isClickInsideSidebar && !isClickOnButton) {
+        sidebar.style.width = "0";
+      }
+    });
+  </script>
+
+  <footer>
+    &copy; 2025 คาเฟ่โรงบ่ม. เมนูกาแฟที่ดีที่สุดสำหรับคุณ
+  </footer>
+
+</body>
+</html>
